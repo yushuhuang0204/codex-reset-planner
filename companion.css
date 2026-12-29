@@ -3,3 +3,29 @@
 .unread-label{color:#ffdb86;font-size:11px}.has-unread main{border-color:#ffdb86;box-shadow:0 0 0 1px #ffdb8644}.notice-box{padding:12px;margin-bottom:16px;border:1px solid #bba56b;border-radius:10px;background:#323426}.notice-box p{font-size:12px}.notice-box button{padding:7px 14px;background:#b5e8ad;color:#17241f;font-weight:600}
 body:not(.has-unread) .notice-box{border-color:#648e6b;background:#203b2b}
 body:not(.has-unread) .notice-box>strong{color:#b5e8ad}
+
+/* Distinct reset groups for the live companion and promotional captures. */
+#details{padding:12px;scrollbar-width:thin;scrollbar-color:#648e6b #17241f}
+.reset-card{padding:13px;margin-bottom:10px;border:1px solid #405849;border-radius:13px;background:#203329;overflow-wrap:anywhere}
+.reset-card h2{display:flex;align-items:center;gap:8px;margin:0;color:#eef5f0;font-size:13px;font-weight:650}
+.section-icon{display:inline-grid;place-items:center;flex:0 0 22px;color:#b5e8ad;font-size:22px;font-weight:400}
+.reset-card .row{align-items:center;flex-wrap:wrap;gap:6px}
+.reset-card .row>strong{color:#b5e8ad;font-size:12px;font-variant-numeric:tabular-nums}
+.reset-card .meter{margin:11px 0 8px}
+.reset-card .muted{margin:6px 0 0;line-height:1.6}
+.section-caption{font-size:10px;color:#b9c8bf;margin:6px 0 12px}
+.gift-card{background:#21382b;border-color:#56795d}
+.gift-card h3{font-size:11px;font-weight:600;color:#b5e8ad;border-top:1px solid #405849;padding-top:12px;margin:14px 0 8px}
+.gift-card #plan{padding:10px;background:#172b20;font-size:12px;margin-bottom:8px}
+.gift-card #schedule:empty{display:none}
+.gift-card .notice-box{margin:0 0 12px;padding:10px}
+#details>footer{padding:4px 2px 0}
+body.expanded main{display:flex;flex-direction:column;max-height:calc(100dvh - 16px)}body.expanded main>header,body.expanded #expand{flex-shrink:0}body.expanded #details{min-height:0;overflow:auto}
+
+.section-icon{width:22px;height:22px}
+.reset-card{padding:11px 12px}
+.plan-disclosure{border-top:1px solid #405849;margin-top:12px;padding-top:8px}
+.plan-disclosure>summary{padding:6px 0;min-height:28px;color:#b5e8ad;font-size:12px;font-weight:600;cursor:pointer}
+.plan-disclosure>summary:focus-visible{outline:2px solid #bcf0bd;outline-offset:2px;border-radius:4px}
+.plan-disclosure[open]>summary{margin-bottom:6px}
+#last-reset{font-size:10px}
