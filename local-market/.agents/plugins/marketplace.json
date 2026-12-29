@@ -1,0 +1,1 @@
+{"name":"reset-planner-local","interface":{"displayName":"Reset Planner 本地开发"},"plugins":[{"name":"reset-planner","source":{"source":"local","path":"./plugins/reset-planner"},"policy":{"installation":"AVAILABLE","authentication":"ON_INSTALL"},"category":"Productivity"}]}

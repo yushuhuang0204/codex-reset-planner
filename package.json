@@ -1,0 +1,24 @@
+{
+  "name": "codex-reset-planner",
+  "version": "0.2.0",
+  "private": true,
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test test.mjs engine.test.mjs notice.test.mjs",
+    "test:integration": "node --use-system-ca --use-env-proxy smoke.mjs",
+    "companion": "electron companion.cjs",
+    "release:source": "powershell.exe -NoProfile -File export-source.ps1"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/ext-apps": "^2.2.0",
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "electron": "^45.8.2",
+    "esbuild": "^0.28.2",
+    "zod": "^4.6.7"
+  },
+  "description": "Codex reset alerts and usage planning before the next reset",
+  "engines": {
+    "node": ">=26"
+  },
+  "license": "MIT"
+}

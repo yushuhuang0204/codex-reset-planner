@@ -1,0 +1,6 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import notices from './notice-state.cjs';
+const now=Date.parse('2026-12-29T00:00Z');const state={forecast:{state:'announced',deadline:'2026-12-30T00:00Z',source:{tweet_id:'a',summary:'tomorrow'}}};
+test('系统通知不等于用户确认，重启保留未读',()=>{const n=notices.updateNotice(null,state,now);const restored=JSON.parse(JSON.stringify({...n,notified:true}));assert.equal(notices.updateNotice(restored,state,now).acknowledgedAt,null)});
+test('确认同一预告后不重复未读',()=>{const n=notices.updateNotice(null,state,now);const ack=notices.acknowledge(n,n.key,now);assert.equal(notices.updateNotice(ack,state,now).acknowledgedAt,ack.acknowledgedAt)});
+test('时间或内容更新重新未读，旧确认不能覆盖新消息',()=>{const n=notices.updateNotice(null,state,now);for(const f of [{...state.forecast,deadline:'2026-12-31T00:00Z'},{...state.forecast,source:{tweet_id:'a',summary:'updated scope'}}]){const next=notices.updateNotice(notices.acknowledge(n,n.key,now),{forecast:f},now);assert.equal(next.acknowledgedAt,null);assert.equal(notices.acknowledge(next,n.key,now).acknowledgedAt,null)}});
+test('来源失败不会清除未读消息',()=>{const n=notices.updateNotice(null,state,now);assert.deepEqual(notices.updateNotice(n,{forecast:{state:'unavailable'}},now),n)});

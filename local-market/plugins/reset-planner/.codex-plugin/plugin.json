@@ -1,0 +1,11 @@
+{
+  "name": "reset-planner",
+  "version": "0.2.0",
+  "description": "自动读取额度与预告，规划重置前用量，支持桌面悬浮窗",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Codex Reset Reminder & Planner",
+    "shortDescription": "重置预告与额度规划",
+    "brandColor": "#285c47"
+  }
+}

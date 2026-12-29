@@ -1,0 +1,15 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {estimate,capacity} from './engine.mjs';
+import {planText} from './plan-text.mjs';
+import alerts from './announcement.cjs';
+const now=Date.now(),limits={primary:{usedPercent:20,resetsAt:now/1000+3600,windowDurationMins:300},secondary:{usedPercent:20,resetsAt:now/1000+604800}};
+test('无样本不伪造换算',()=>assert.equal(estimate([]),null));
+test('完整窗口与当前剩余分开',()=>{const p=capacity(limits,new Date(now+6*3600000).toISOString(),null,now);assert.equal(p.rows.length,2);assert.equal(p.low,null);assert(Math.abs(p.requiredPerWindow-80/1.8)<.01)});
+test('换算区间识别用不完',()=>{const p=capacity(limits,new Date(now+6*3600000).toISOString(),{low:10,high:20},now);assert.equal(p.high,36);assert.match(p.message,/用不完/)});
+test('重置期间样本不用于换算',()=>assert.equal(estimate([{at:now,primary:{usedPercent:20,resetsAt:1},secondary:{usedPercent:10,resetsAt:3}},{at:now+1000,primary:{usedPercent:30,resetsAt:2},secondary:{usedPercent:12,resetsAt:3}}]),null));
+test('截止恰逢刷新不新增窗口',()=>assert.equal(capacity(limits,new Date(now+3600000).toISOString(),null,now).rows.length,1));
+test('正常周刷新优先截止',()=>{const p=capacity({...limits,secondary:{...limits.secondary,resetsAt:now/1000+1800}},new Date(now+6*3600000).toISOString(),null,now);assert.equal(p.naturalFirst,true);assert.equal(p.rows.length,1)});
+test('当前已满且没有下一窗口不显示虚假的零目标',()=>{const p=capacity({...limits,primary:{...limits.primary,usedPercent:100}},new Date(now+1800000).toISOString(),null,now);assert.equal(p.requiredPerWindow,null);assert(!planText(p).includes('平均消耗'))});
+test('异常额度不生成负容量',()=>assert.equal(capacity({...limits,primary:{...limits.primary,usedPercent:120}},new Date(now+3600000).toISOString(),null,now).rows,undefined));
+test('缺失账户不崩溃',()=>assert.equal(capacity(null,new Date(now+3600000).toISOString(),null,now).rows,undefined));
+test('概率或过期消息不触发通知',()=>{assert.equal(alerts.announcementKey({forecast:{state:'none'}},now),null);assert.equal(alerts.announcementKey({forecast:{state:'announced',deadline:new Date(now-1).toISOString()}},now),null)});
+test('明确未来预告使用稳定通知标识',()=>{const deadline=new Date(now+3600000).toISOString();assert.equal(alerts.announcementKey({forecast:{state:'announced',deadline}},now),deadline)});

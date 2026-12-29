@@ -1,0 +1,14 @@
+node_modules/
+.cache/
+
+# Local state, generated configuration and source bundles
+local-market/plugins/reset-planner/.mcp.json
+dist/
+archive/
+.release/
+*.log
+.env
+.env.*
+!.env.example
+Thumbs.db
+.DS_Store
