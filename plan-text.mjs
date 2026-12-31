@@ -1,4 +1,16 @@
-export function planText(p){
+import {messageText} from './locale.mjs';
+export function planText(p,locale='zh-CN'){
+ if(locale==='en'){
+  if(!p)return 'Waiting for an explicit advance announcement before planning usage.';
+  const parts=[messageText(p.message,locale)];
+  if(p.deadline)parts.push('Planning deadline: '+new Date(p.deadline).toLocaleString('en'));
+  if(p.rows)parts.push(`${p.rows.length} available window segments (including the current remaining window)`);
+  if(Number.isFinite(p.requiredPerWindow))parts.push(`To use the remaining quota: an average of ${p.requiredPerWindow.toFixed(1)} weekly quota percentage points per full short window`);
+  if(Number.isFinite(p.low)&&Number.isFinite(p.high))parts.push(`Observed estimate: ${p.low.toFixed(1)}–${p.high.toFixed(1)} weekly quota percentage points usable; ${p.remaining.toFixed(1)} remaining`);
+  if(p.naturalFirst)parts.push('The regular weekly reset comes first; this plan ends there');
+  if(p.rows)parts.push('The capacity ceiling includes a final partial window; actual usage depends on task speed');
+  return parts.filter(Boolean).join('. ');
+ }
  if(!p)return '等待明确的提前预告，再安排使用节奏。';
  const parts=[p.message];
  if(p.deadline)parts.push('规划截止 '+new Date(p.deadline).toLocaleString());

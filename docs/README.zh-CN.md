@@ -1,8 +1,37 @@
 # Codex Reset Reminder & Planner
 
-中文名称：Codex 重置提醒与用量规划。提前获知额外 reset，规划下一次 reset 前的额度使用节奏。桌面浮窗是可选的呈现方式。
+**Codex 重置提醒与用量规划：查看额度刷新、接收额外 reset 提醒，在下一次重置前安排剩余额度。**
 
 当前为 Windows 本机内测初版 0.2.0，独立社区项目，与 OpenAI 无隶属关系。数据来源：[codex-reset.com](https://codex-reset.com/)。
+
+[English](../README.md) · [完整安装说明](../INSTALL.md) · [架构说明](ARCHITECTURE.md)
+
+![产品总览：五小时刷新、每周刷新、额外 reset 与周剩余额度](../assets/promo-components-v3/01-overview-preview.png)
+
+*图片沿用产品视觉设计，为功能示意与演示数据，不是完整软件截图；图中的时间和额度不代表当前账户或真实公告。*
+
+## 它能帮你做什么
+
+- **看清下一次刷新。** 分别查看五小时刷新、每周刷新与额外赠送 reset。
+- **安排剩余额度。** 查看周剩余额度和可用窗口，根据本地观测估计容量；观测不足时明确提示。
+- **记住尚未确认的预告。** 新预告保留黄色未读标记，点击“我已知晓”后变绿；时间或内容发生重要变化会重新提醒。
+
+<details>
+<summary>展开查看用量规划与提醒确认示意</summary>
+
+### 剩下的额度，有个安排
+
+![用量规划：周剩余额度、容量估计状态和可用窗口](../assets/promo-components-v3/02-planning-preview.png)
+
+容量是理论估计，不能保证实际任务吞吐量。图中的 80% 额度和两段窗口均为演示数据。
+
+### 看见，再确认
+
+![黄色未读预告经确认后变为绿色已知晓状态](../assets/promo-components-v3/03-confirmation-preview.png)
+
+确认状态在重启后保留。系统通知实际送达受 Windows 设置和运行状态影响。
+
+</details>
 
 ## 功能
 
@@ -10,9 +39,28 @@
 
 监测进程在插件服务加载后启动。关闭浮窗只隐藏，Codex 关闭时暂停采集。有效新预告尝试发送系统通知并保留黄色未读标记；点击“我已知晓”后变绿，重启保留。时间或内容更新会重新提醒。
 
+## 界面语言
+
+桌面浮窗和 Codex 内嵌面板支持中英文，点击右上角 **EN / 中文** 切换。两个界面分别在本地记住选择；首次使用时中文系统默认中文，其他系统默认英文。外部公告保留来源原文。托盘菜单与新发出的 Windows 通知跟随桌面浮窗语言。
+
 ## 安装
 
-需要 Windows、Node.js 26+、npm、已登录的 Codex 桌面和 PATH 中可用的 codex CLI。下载源码后在目录运行 npm ci，再执行 .\install-local.ps1。打开 Codex，确认插件启用，等待约一分钟，再执行 .\check-monitor.ps1。不要先手动打开浮窗，以免干扰自动启动验收。
+需要 Windows、Node.js 26+、npm、已登录的 Codex 桌面，以及 PATH 中可用的 `codex` CLI。当前需要从源码安装。
+
+下载或克隆源码，在项目目录运行：
+
+```powershell
+npm ci
+.\install-local.ps1
+```
+
+打开 Codex，确认插件启用，等待约一分钟，再执行：
+
+```powershell
+.\check-monitor.ps1
+```
+
+不要先手动打开浮窗，以免干扰自动启动验收。`PASS` 表示进程、心跳和最新采集正常。窗口隐藏属于正常情况，可从托盘菜单打开，或请 Codex 显示 Reset Planner 浮窗。
 
 [完整安装与重装步骤](../INSTALL.md)。本地源码目录不能删除，安装配置会指向它。内部插件 ID 保持 reset-planner@reset-planner-local，避免重命名造成重复安装。
 

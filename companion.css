@@ -29,3 +29,12 @@ body.expanded main{display:flex;flex-direction:column;max-height:calc(100dvh - 1
 .plan-disclosure>summary:focus-visible{outline:2px solid #bcf0bd;outline-offset:2px;border-radius:4px}
 .plan-disclosure[open]>summary{margin-bottom:6px}
 #last-reset{font-size:10px}
+.next-refresh{font-size:10px;line-height:1.5;margin-top:4px;color:#c6e8c5}
+#language{font-size:10px;padding:0 5px;flex-shrink:0}
+header #drag-label{letter-spacing:.5px;white-space:nowrap;min-width:0}
+html[lang=en] #expand{gap:9px;padding-left:11px;padding-right:10px}
+html[lang=en] #badge{font-size:10px;line-height:1.3}
+html[lang=en] .next-refresh{font-size:9px}
+html[lang=en] h1{font-size:12px}
+html[lang=en] .unread-label{font-size:9px}
+html[lang=en] .notice-box>strong{font-size:12px}

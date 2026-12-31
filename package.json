@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "build": "node build.mjs",
-    "test": "node --test test.mjs engine.test.mjs notice.test.mjs",
+    "test": "node --test test.mjs engine.test.mjs notice.test.mjs locale.test.mjs",
     "test:integration": "node --use-system-ca --use-env-proxy smoke.mjs",
     "companion": "electron companion.cjs",
     "release:source": "powershell.exe -NoProfile -File export-source.ps1"
